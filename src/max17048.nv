@@ -47,6 +47,7 @@
 // `Adafruit_MAX1704X`, Linux's `drivers/power/supply/max17040_battery.c`
 // and eldruin's `max170xx` crate.  Each fix kept is named at its site.
 
+use std.int
 use embedded_hal.{ BoardI2c, BoardGpio, I2cBus, GpioOut }
 use dev_bus.{ DeviceWiring, DevBytes }
 use dev_power.{ MilliVolts, MilliAmps, RailState, ChargeState, BatteryReading, PowerManager }
@@ -207,7 +208,7 @@ pub fn act_thr_mv(hibrt: Int) -> Int
 // significant byte, as steps of 0.208 %/hr, and ActThr in the least, as
 // steps of 1.25 mV.  Each is held to its byte.
 pub fn hibrt_word(hib_milli_percent_per_hour: Int, act_mv: Int) -> Int
-    (clamp_byte(hib_milli_percent_per_hour / 208) << 8) | clamp_byte(act_mv * 4 / 5)
+    (int.clamp(hib_milli_percent_per_hour / 208, 0, 255) << 8) | int.clamp(act_mv * 4 / 5, 0, 255)
 
 // The lower alert threshold of a VALRT word in millivolts.  One step is
 // 20 mV for both thresholds (section "VALRT Register (0x14)").  The data
@@ -222,7 +223,7 @@ pub fn valrt_max_mv(valrt: Int) -> Int
 // The VALRT word of a pair of thresholds in millivolts, each rounded to
 // the nearest 20 mV and held to 0 to 5100 mV.
 pub fn valrt_word(min_mv: Int, max_mv: Int) -> Int
-    (clamp_byte((min_mv + 10) / 20) << 8) | clamp_byte((max_mv + 10) / 20)
+    (int.clamp((min_mv + 10) / 20, 0, 255) << 8) | int.clamp((max_mv + 10) / 20, 0, 255)
 
 // The reset threshold VRESET of the VRESET/ID word in millivolts: the
 // cell voltage below which the part resets itself.  The field is bits
@@ -279,16 +280,7 @@ pub fn rcomp_for(temp_milli_c: Int, rcomp0: Int, temp_co_up: Int, temp_co_down: 
     if delta > 0
         co = temp_co_up
     let adj = delta * co / 1000000
-    let v = rcomp0 + adj
-    clamp_byte(v)
-
-// `v` held to the range of a byte, 0 to 255.
-fn clamp_byte(v: Int) -> Int
-    if v < 0
-        return 0
-    if v > 255
-        return 255
-    v
+    int.clamp(rcomp0 + adj, 0, 255)
 
 // ── Register access, over any I2C bus ────────────────────────────────
 //
@@ -621,8 +613,7 @@ pub fn compensate<B: I2cBus>(bus: B, w: DeviceWiring, temp_milli_c: Int, rcomp0:
 // The level of the ALRT line, 0 or 1, and -1 when the wiring has no
 // interrupt pin.  The line is active low.
 pub fn irq_level_of<G: GpioOut>(gpio: G, w: DeviceWiring) -> Int [hw]
-    let Some(irq) = w.irq else return -1
-    gpio.get(irq)
+    dev_bus.wiring_irq_level(gpio, w)
 
 // ── The part on a board ──────────────────────────────────────────────
 

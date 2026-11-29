@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1 and novo 0.26.3 or later, for the interrupt-level read that devices-nv holds and the clamp that the standard library holds.
+
+### Changed
+
+- The private `clamp_byte` is `int.clamp(v, 0, 255)` at its five call sites, and `irq_level_of` reads the line with `dev_bus.wiring_irq_level`.  No signature and no answer changed.
+- Image size of `examples/battery_monitor.nv`, flash total, before and after: 13,820 bytes on nrf52840-dk, 15,132 on nrf54lm20-dk and 9,504 on nrf52-qemu, equal in each.  A probe that calls `hibrt_word`, `valrt_word`, `rcomp_for`, `compensate` and `irq_level_of` is 12,608 bytes on nrf52840-dk and 7,324 on nrf52-qemu before and after.
+
 ## 0.1.1 — 2026-11-23
 
 The package asks for embedded-hal-nv ^0.4.0 (was ^0.3.2) and devices-nv ^0.4.0 (was ^0.3.2), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".

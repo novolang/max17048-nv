@@ -1,6 +1,6 @@
 [package]
 name        = "max17048-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "A driver for Analog Devices' MAX17048 and MAX17049 battery fuel gauges on an I2C bus: the cell voltage in millivolts, the state of charge in 1/256 percent, the charge rate, the alerts, quick start, hibernate and sleep, the reset, and the RCOMP update against temperature, as devices-nv's PowerManager battery side and Identifiable."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -10,7 +10,7 @@ tags        = ["max17048", "max17049", "fuel-gauge", "battery", "pmic", "i2c", "
 repository  = "https://github.com/novolang/max17048-nv"
 maintainers = ["novo-lang"]
 # The toolchain floor of the published drivers this one is modelled on.
-novo        = ">= 0.21.1"
+novo        = ">= 0.26.3"
 
 # Every module of the package checks at the embedded tier, so a program
 # of any tier, embedded, rt or system, may call it.
@@ -29,4 +29,4 @@ tier = "embedded"
 embedded-hal-nv = "^0.4.0"
 # The wiring record a board's device table hands `attach`, the register
 # helpers, and the PowerManager and Identifiable traits.
-devices-nv      = "^0.4.0"
+devices-nv      = "^0.4.1"
