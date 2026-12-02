@@ -24,7 +24,7 @@ cp "$PKG/examples/battery_monitor.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "max17048-nv-device"
-version = "0.1.2"
+version = "0.1.3"
 main    = "src/main.nv"
 
 [dependencies]

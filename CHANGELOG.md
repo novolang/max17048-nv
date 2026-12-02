@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-12-02
+
+### Changed
+
+- `read_word` takes the 16-bit register with `bytes.read_u16_be` in place of shifting and or-ing the two octets.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- Image size of `examples/battery_monitor.nv`, flash total, before and after: 13,500 and 13,468 bytes on nrf52840-dk, 14,740 and 14,708 bytes on nrf54lm20-dk; unchanged at 9,184 bytes on nrf52-qemu.
+
 ## 0.1.2 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1 and novo 0.26.3 or later, for the interrupt-level read that devices-nv holds and the clamp that the standard library holds.

@@ -293,7 +293,7 @@ pub fn read_word<B: I2cBus>(bus: B, w: DeviceWiring, reg: Int) -> ?Int [hw]
     var b: DevBytes = Vec.new()
     if not dev_bus.wiring_read_into(bus, w, reg, 2, var b)
         return None
-    Some((b[0] as Int << 8) | b[1] as Int)
+    Some(bytes.read_u16_be(b, 0))
 
 // Writes a register as a 16-bit word, the most significant byte first.
 // Fix kept: a register is always written as the two bytes of a word,
